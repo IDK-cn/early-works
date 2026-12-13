@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Logs & runtime outputs
+*.log
+*.log.*
+list-out.txt
+test-result.txt
+
+# Compiled binaries & build artifacts
+*.exe
+*.dll
+*.pdb
+*.apk
+*.idsig
+*.keystore
+*.jks
+*.sigs
+Biller/android/obj/
+Biller/android/out/
+Biller/android-build/
+
+# Local private data & secrets
+.env
+Biller/data/
+Biller/inbox/
+Biller/processed/
+Biller/relay.json
+*.bak
+*.bak-*
+*.backup-*
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

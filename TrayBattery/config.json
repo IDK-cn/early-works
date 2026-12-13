@@ -1,0 +1,9 @@
+{
+  "poll_interval": 60,
+  "low_battery_threshold": 20,
+  "notify_low_battery": true,
+  "enabled": {
+    "mouse": true,
+    "keyboard": true
+  }
+}

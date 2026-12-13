@@ -1,0 +1,6 @@
+{
+  "enabled": false,
+  "url": "https://your-relay.example.com/biller",
+  "token": "REPLACE_WITH_YOUR_RELAY_TOKEN",
+  "interval_sec": 60
+}

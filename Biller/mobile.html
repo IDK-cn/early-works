@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Biller 简版</title>
+<style>
+body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#10141c;color:#e8ecf3;margin:0 auto;padding:16px;max-width:480px}
+h1{font-size:17px}.big{font-size:34px;font-weight:800;color:#ff6b6b}.big.in{color:#3ddc97}
+.card{background:#1a2030;border-radius:14px;padding:14px;margin:10px 0}
+.k{font-size:12px;color:#8b93a7}.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #232a3a;font-size:13px}
+.amt{font-variant-numeric:tabular-nums}.exp{color:#ff6b6b}.inc{color:#3ddc97}
+.muted{color:#8b93a7;font-size:11px}
+</style></head><body>
+<h1>📒 本月记账</h1>
+<div class="card"><div class="k">本月支出</div><div class="big" id="exp">-</div><div class="k">本月 <span id="cnt">-</span> 笔</div></div>
+<div class="card"><div class="k">分类占比</div><div id="cats"></div></div>
+<div class="card"><div class="k">最近交易</div><div id="recent"></div></div>
+<div class="muted">你的IP: __CLIENT_IP__ · 数据仅存于电脑本地 · <span id="gen"></span></div>
+<script>
+const ym=new URLSearchParams(location.search).get('ym')||new Date().toISOString().slice(0,7);
+(async()=>{
+const d=await (await fetch('/api/state?ym='+ym)).json();
+document.querySelector('#exp').textContent='¥'+d.expense.toFixed(2);
+document.querySelector('#cnt').textContent=d.count;
+const mx=Math.max(...d.byCategory.map(c=>c.amount),1);
+document.querySelector('#cats').innerHTML=d.byCategory.map(c=>'<div class="row"><span>'+c.category+'</span><span class="amt">¥'+c.amount.toFixed(2)+' · '+Math.round(c.amount/mx*100)+'%</span></div>').join('')||'<div class="row">暂无</div>';
+const t=await (await fetch('/api/txns?ym='+ym)).json();
+document.querySelector('#recent').innerHTML=t.rows.slice(0,20).map(t=>'<div class="row"><span>'+t.ts.slice(5,16)+' '+(t.counterparty||'').slice(0,10)+'</span><span class="amt '+(t.direction==='支出'?'exp':'inc')+'">'+(t.direction==='支出'?'-':'+')+'¥'+t.amount.toFixed(2)+'</span></div>').join('')||'<div class="row">暂无</div>';
+document.querySelector('#gen').textContent='生成于 '+new Date().toLocaleTimeString('zh-CN');
+})();
+</script></body></html>
