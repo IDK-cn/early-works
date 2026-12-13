@@ -17,17 +17,18 @@
 - Windows 10 / 11（内置 `.NET Framework 4.x` 与 PowerShell 5.1）
 - 已与电脑配对的蓝牙散热器（如 FlyDigi BS2PRO 等）
 
-## 编译与安装教程
+## 下载、编译与安装教程
 
-### 1. 一键编译
+### 1. 获取程序（二选一）
 
-无需安装 Visual Studio，直接在 `CoolerTray` 目录双击或命令行运行：
+- **方式 A（推荐，本地一键编译）**：下载仓库 ZIP（[early-works-main.zip](https://github.com/IDK-cn/early-works/archive/refs/heads/main.zip)）并解压，无需安装 Visual Studio，直接在 `CoolerTray` 目录双击或命令行运行：
 
 ```cmd
 build.cmd
 ```
 
 脚本会调用系统内置的 `csc.exe`，将 `CoolerTray.cs` 与 `bt_helper.ps1` 编译打包为单文件 `CoolerTray.exe`。
+- **方式 B（预编译版）**：若 [GitHub Releases](https://github.com/IDK-cn/early-works/releases) 已发布构建包，可直接下载其中的 `CoolerTray.exe`。
 
 ### 2. 首次运行与绑定设备
 

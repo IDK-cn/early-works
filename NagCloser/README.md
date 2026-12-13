@@ -17,17 +17,18 @@
 
 - Windows 10 / 11（内置 `.NET Framework 4.x`）
 
-## 编译与使用教程
+## 下载、编译与使用教程
 
-### 1. 一键编译 C# 版（推荐）
+### 1. 获取 C# 版可执行文件（二选一）
 
-无需安装 Visual Studio，在 `NagCloser` 目录运行：
+- **方式 A（推荐，本地一键编译）**：下载仓库 ZIP（[early-works-main.zip](https://github.com/IDK-cn/early-works/archive/refs/heads/main.zip)）并解压，无需安装 Visual Studio，在 `NagCloser` 目录运行：
 
 ```cmd
 build.cmd
 ```
 
 成功后会在当前目录生成 `NagCloser.exe`。
+- **方式 B（预编译版）**：若 [GitHub Releases](https://github.com/IDK-cn/early-works/releases) 已发布构建包，可直接下载其中的 `NagCloser.exe`。
 
 ### 2. 直接运行或配合任务计划程序
 
